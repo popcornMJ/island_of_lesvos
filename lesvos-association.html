@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Island of Lesvos Association of New England</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --olive:        #5a6e3a;
+    --olive-mid:    #6e8444;
+    --olive-light:  #8fa85a;
+    --olive-pale:   #e8eddb;
+    --olive-wash:   #f3f6ec;
+    --aegean:       #3a7ca5;
+    --aegean-light: #5a9ec2;
+    --aegean-pale:  #dceef7;
+    --white:        #ffffff;
+    --cream:        #fafaf7;
+    --text-dark:    #1e2415;
+    --text-mid:     #3d4f2a;
+    --text-light:   #7a8a6a;
+    --border:       rgba(90,110,58,0.14);
+    --gold:         #c9a84c;
+    --gold-pale:    #f5edda;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: var(--white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 3rem; height: 64px;
+  }
+  .nav-brand { display: flex; align-items: center; gap: 0.8rem; text-decoration: none; }
+  .nav-logo-circle {
+    width: 38px; height: 38px;
+    background: var(--olive);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 700; flex-shrink: 0;
+  }
+  .nav-brand-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 600;
+    color: var(--olive); line-height: 1.2;
+  }
+  .nav-brand-text span {
+    display: block; font-family: 'DM Sans', sans-serif;
+    font-size: 0.62rem; font-weight: 400;
+    color: var(--text-light); letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .nav-links { display: flex; gap: 0.2rem; list-style: none; align-items: center; }
+  .nav-links a {
+    font-size: 0.85rem; font-weight: 500;
+    color: var(--text-mid); text-decoration: none;
+    padding: 0.4rem 0.85rem; border-radius: 6px; transition: all 0.2s;
+  }
+  .nav-links a:hover { background: var(--olive-wash); color: var(--olive); }
+  .nav-links .nav-cta a { background: var(--olive); color: white; padding: 0.4rem 1.1rem; }
+  .nav-links .nav-cta a:hover { background: var(--olive-mid); }
+
+  /* ── HERO — full-page Lesvos photo ── */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 8rem 2rem 5rem;
+    overflow: hidden;
+  }
+  /* Real Lesvos landscape — Molyvos village, public domain via Wikimedia */
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      url('https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Molyvos_-_Lesvos_-_Greece_-_01.jpg/1280px-Molyvos_-_Lesvos_-_Greece_-_01.jpg')
+      center / cover no-repeat;
+    animation: bgZoom 20s ease-in-out infinite alternate;
+  }
+  @keyframes bgZoom {
+    from { transform: scale(1.00); }
+    to   { transform: scale(1.06); }
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(20, 35, 10, 0.50) 0%,
+      rgba(20, 35, 10, 0.35) 45%,
+      rgba(20, 35, 10, 0.68) 100%
+    );
+  }
+  .hero-content { position: relative; z-index: 2; animation: fadeUp 0.9s ease both; }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: #d4e8a0;
+    border: 1px solid rgba(180,220,100,0.45);
+    padding: 0.4rem 1.2rem; border-radius: 100px;
+    margin-bottom: 1.5rem;
+    background: rgba(0,0,0,0.18);
+    backdrop-filter: blur(4px);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 6vw, 5rem);
+    font-weight: 700; color: white;
+    line-height: 1.1; margin-bottom: 1.2rem;
+    text-shadow: 0 2px 28px rgba(0,0,0,0.4);
+  }
+  .hero h1 em { font-style: italic; color: #c8e888; }
+  .hero-sub {
+    font-size: 1.12rem; color: rgba(255,255,255,0.84);
+    max-width: 560px; margin: 0 auto 2.5rem;
+    line-height: 1.8; font-weight: 300;
+  }
+  .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-block; font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; font-weight: 600;
+    padding: 0.8rem 2rem; border-radius: 8px;
+    text-decoration: none; transition: all 0.22s;
+    cursor: pointer; border: none;
+  }
+  .btn-olive { background: var(--olive); color: white; }
+  .btn-olive:hover { background: var(--olive-mid); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(90,110,58,0.45); }
+  .btn-white-outline { background: transparent; color: white; border: 1.5px solid rgba(255,255,255,0.65); }
+  .btn-white-outline:hover { background: rgba(255,255,255,0.12); border-color: white; transform: translateY(-2px); }
+  .btn-full { width: 100%; text-align: center; display: block; margin-top: 0.3rem; }
+
+  /* photo credit */
+  .hero-credit {
+    position: absolute; bottom: 0.8rem; right: 1rem; z-index: 3;
+    font-size: 0.65rem; color: rgba(255,255,255,0.35); letter-spacing: 0.04em;
+  }
+  /* scroll cue */
+  .hero-scroll {
+    position: absolute; bottom: 2.2rem; left: 50%; transform: translateX(-50%);
+    z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+    color: rgba(255,255,255,0.5); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase;
+    animation: fadeUp 1.2s 0.5s ease both;
+  }
+  .scroll-line { width: 1px; height: 38px; background: linear-gradient(to bottom, rgba(255,255,255,0.55), transparent); animation: scrollPulse 1.8s ease-in-out infinite; }
+  @keyframes scrollPulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--olive); margin-bottom: 0.6rem;
+  }
+  .section-eyebrow::before { content: ''; display: block; width: 20px; height: 2px; background: var(--olive-light); border-radius: 2px; }
+  h2.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 700;
+    color: var(--text-dark); line-height: 1.2; margin-bottom: 1rem;
+  }
+  .section-intro { font-size: 1.05rem; color: var(--text-light); max-width: 540px; line-height: 1.75; margin-bottom: 3rem; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--white); }
+  .about-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .about-text p { font-size: 1.05rem; color: var(--text-mid); line-height: 1.85; margin-bottom: 1rem; }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-top: 2.5rem; }
+  .stat-box { background: var(--olive-wash); border-radius: 12px; padding: 1.3rem; text-align: center; border: 1px solid var(--border); }
+  .stat-box .num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--olive); display: block; }
+  .stat-box .lbl { font-size: 0.8rem; color: var(--text-light); }
+  .about-img-wrap { position: relative; }
+  .about-img-main { width: 100%; height: 460px; object-fit: cover; border-radius: 16px; display: block; }
+  .about-img-badge {
+    position: absolute; bottom: 1.5rem; right: -1.5rem;
+    background: var(--olive); color: white; border-radius: 12px;
+    padding: 1rem 1.5rem; font-size: 0.88rem; font-weight: 500;
+    line-height: 1.5; box-shadow: 0 8px 28px rgba(90,110,58,0.38);
+  }
+  .about-img-badge strong { display: block; font-size: 1.1rem; }
+
+  /* ── EVENTS ── */
+  #events { background: var(--olive-wash); }
+  .events-list { display: flex; flex-direction: column; gap: 1rem; }
+  .event-row {
+    display: grid; grid-template-columns: 80px 1fr auto;
+    align-items: center; gap: 1.5rem;
+    background: white; border-radius: 12px; padding: 1.4rem 1.8rem;
+    border: 1px solid var(--border); transition: all 0.2s;
+  }
+  .event-row:hover { border-color: var(--olive-light); box-shadow: 0 4px 18px rgba(90,110,58,0.12); transform: translateY(-1px); }
+  .event-date { text-align: center; background: var(--olive); color: white; border-radius: 10px; padding: 0.65rem; }
+  .event-date .day { font-family: 'Playfair Display', serif; font-size: 1.65rem; font-weight: 700; line-height: 1; }
+  .event-date .mon { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.8; }
+  .event-info h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--text-dark); margin-bottom: 0.25rem; }
+  .event-info p { font-size: 0.9rem; color: var(--text-light); }
+  .event-info .event-loc { font-size: 0.82rem; color: var(--aegean); margin-top: 0.3rem; font-weight: 500; }
+  .event-tag { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.3rem 0.85rem; border-radius: 100px; white-space: nowrap; }
+  .tag-social   { background: var(--olive-pale); color: var(--olive); }
+  .tag-meeting  { background: var(--aegean-pale); color: var(--aegean); }
+  .tag-festival { background: var(--gold-pale); color: #7a5a10; }
+
+  /* ── NEWS ── */
+  #news { background: var(--white); }
+  .news-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 1.5rem; }
+  .news-card-featured { background: var(--olive); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+  .news-featured-img {
+    height: 180px;
+    /* Lesvos harbor photo */
+    background:
+      linear-gradient(rgba(20,35,10,0.45), rgba(20,35,10,0.55)),
+      url('https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Molyvos_-_Lesvos_-_Greece_-_01.jpg/800px-Molyvos_-_Lesvos_-_Greece_-_01.jpg')
+      center/cover no-repeat;
+    display: flex; align-items: flex-end; padding: 1.2rem 1.6rem;
+  }
+  .news-featured-img span { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.95rem; color: rgba(255,255,255,0.7); }
+  .news-featured-body { padding: 1.8rem; flex: 1; }
+  .news-tag-light { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #c8e888; border: 1px solid rgba(200,232,136,0.4); padding: 0.2rem 0.7rem; border-radius: 100px; margin-bottom: 0.8rem; }
+  .news-card-featured h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: white; margin-bottom: 0.7rem; line-height: 1.35; }
+  .news-card-featured p { font-size: 0.93rem; color: rgba(255,255,255,0.72); line-height: 1.7; }
+  .news-date-light { font-size: 0.78rem; color: rgba(255,255,255,0.4); margin-top: 1rem; }
+  .news-side { display: flex; flex-direction: column; gap: 1rem; }
+  .news-item { background: var(--olive-wash); border-radius: 12px; padding: 1.3rem; border: 1px solid var(--border); transition: all 0.2s; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .news-item:hover { border-color: var(--olive-light); box-shadow: 0 4px 14px rgba(90,110,58,0.1); }
+  .news-tag { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--olive); background: var(--olive-pale); padding: 0.2rem 0.65rem; border-radius: 100px; margin-bottom: 0.5rem; }
+  .news-item h4 { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--text-dark); margin-bottom: 0.35rem; line-height: 1.35; }
+  .news-item p { font-size: 0.88rem; color: var(--text-light); line-height: 1.6; }
+  .news-date { font-size: 0.75rem; color: var(--olive-light); margin-top: 0.6rem; font-weight: 500; }
+
+  /* ── GALLERY ── */
+  #gallery { background: var(--olive-wash); }
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 220px 220px; gap: 1rem; margin-top: 2rem; }
+  .gallery-item { overflow: hidden; border-radius: 12px; position: relative; cursor: pointer; }
+  .gallery-item:first-child { grid-row: span 2; }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s ease; display: block; }
+  .gallery-item:hover img { transform: scale(1.06); }
+  .gallery-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(20,35,10,0.65) 0%, transparent 55%); opacity: 0; transition: opacity 0.3s; display: flex; align-items: flex-end; padding: 1rem 1.2rem; }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-overlay span { color: white; font-size: 0.85rem; font-weight: 500; }
+
+  /* ── MEMBERSHIP ── */
+  #membership { background: var(--white); }
+  .membership-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .membership-info p { font-size: 1.05rem; color: var(--text-mid); line-height: 1.8; margin-bottom: 1rem; }
+  .price-pill { display: inline-flex; align-items: baseline; gap: 0.3rem; background: var(--olive); color: white; padding: 0.6rem 1.3rem; border-radius: 100px; margin: 1.2rem 0; }
+  .price-pill strong { font-size: 1.5rem; font-weight: 700; }
+  .price-pill span { font-size: 0.85rem; opacity: 0.8; }
+  .benefits-list { display: flex; flex-direction: column; gap: 0.7rem; }
+  .benefit-item { display: flex; gap: 0.8rem; align-items: flex-start; font-size: 0.95rem; color: var(--text-mid); }
+  .benefit-dot { width: 20px; height: 20px; background: var(--olive-pale); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--olive); font-size: 0.68rem; font-weight: 700; flex-shrink: 0; margin-top: 0.1rem; }
+  .membership-form { background: var(--olive-wash); border-radius: 16px; padding: 2.2rem; border: 1px solid var(--border); box-shadow: 0 4px 24px rgba(0,0,0,0.05); }
+  .membership-form h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--text-dark); margin-bottom: 1.5rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+  .form-group { margin-bottom: 0.9rem; }
+  .form-group label { display: block; font-size: 0.75rem; font-weight: 600; color: var(--text-mid); letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+  .form-group input, .form-group textarea { width: 100%; padding: 0.65rem 0.9rem; border: 1.5px solid var(--border); border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 0.92rem; color: var(--text-dark); background: white; outline: none; transition: border-color 0.2s; }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--olive-light); }
+  .form-group textarea { height: 80px; resize: vertical; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--cream); }
+  .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .contact-cards { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-card { display: flex; gap: 1rem; align-items: flex-start; background: white; border-radius: 12px; padding: 1.2rem 1.4rem; border: 1px solid var(--border); }
+  .contact-icon { width: 42px; height: 42px; background: var(--olive-pale); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+  .contact-card h4 { font-size: 0.78rem; font-weight: 700; color: var(--olive); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.25rem; }
+  .contact-card p { font-size: 0.95rem; color: var(--text-mid); line-height: 1.5; }
+  .contact-form-wrap { background: white; border-radius: 16px; padding: 2.2rem; border: 1px solid var(--border); }
+  .contact-form-wrap h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--text-dark); margin-bottom: 1.5rem; }
+
+  /* ── FOOTER ── */
+  footer { background: var(--olive); color: white; padding: 3.5rem 2rem 2rem; }
+  .footer-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 3rem; padding-bottom: 2.5rem; border-bottom: 1px solid rgba(255,255,255,0.15); }
+  .footer-brand h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 0.5rem; }
+  .footer-brand p { font-size: 0.88rem; opacity: 0.65; line-height: 1.75; }
+  .footer-col h4 { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.55; margin-bottom: 1rem; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-col a { color: rgba(255,255,255,0.72); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+  .footer-col a:hover { color: white; }
+  .footer-bottom { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding-top: 1.5rem; font-size: 0.8rem; opacity: 0.45; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 1.2rem; }
+    .nav-links a { font-size: 0.78rem; padding: 0.35rem 0.55rem; }
+    .about-layout, .membership-layout, .contact-layout, .news-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-item:first-child { grid-row: span 1; }
+    .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .event-row { grid-template-columns: 70px 1fr; }
+    .event-tag { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+    .about-img-badge { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">
+    <div class="nav-logo-circle">Λ</div>
+    <div class="nav-brand-text">
+      Lesvos Association
+      <span>of New England</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#news">News</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#membership">Membership</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li class="nav-cta"><a href="#membership">Join Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO — Lesvos photo background -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Island of Lesvos Association of New England</div>
+    <h1>Rooted in <em>Lesvos</em>,<br>Thriving in New England</h1>
+    <p class="hero-sub">A community of Lesvians and philhellenes united by love for our island — its landscapes, its people, and the traditions we carry with us across the Atlantic.</p>
+    <div class="hero-actions">
+      <a href="#events" class="btn btn-olive">Upcoming Events</a>
+      <a href="#membership" class="btn btn-white-outline">Become a Member</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+  <div class="hero-credit">Molyvos, Lesvos — photo: Wikimedia Commons</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-layout">
+      <div class="about-text">
+        <p class="section-eyebrow">Our Story</p>
+        <h2 class="section-title">A Community Built on Heritage & Pride</h2>
+        <p>The Island of Lesvos Association of New England was founded by Greek-American families who wished to preserve the distinct culture, traditions, and spirit of Lesvos — the storied Aegean island known for its breathtaking landscapes, vibrant folk music, and the timeless poetry of Sappho.</p>
+        <p>We are a community of Lesvians and philhellenes spread across Massachusetts, Connecticut, Rhode Island, and beyond. Together, we celebrate our shared roots through cultural events, festivals, and charitable work.</p>
+        <p>Whether your family emigrated generations ago or you arrived recently, you will find a warm and welcoming home here.</p>
+        <div class="about-stats">
+          <div class="stat-box"><span class="num">50+</span><span class="lbl">Years Active</span></div>
+          <div class="stat-box"><span class="num">200+</span><span class="lbl">Families</span></div>
+          <div class="stat-box"><span class="num">6</span><span class="lbl">States</span></div>
+        </div>
+      </div>
+      <div class="about-img-wrap">
+        <!-- Mytilene harbor, Lesvos — Wikimedia Commons public domain -->
+        <img class="about-img-main"
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Mytilene_Harbour_and_Castle_01.jpg/1280px-Mytilene_Harbour_and_Castle_01.jpg"
+          alt="Mytilene harbour and castle, Lesvos">
+        <div class="about-img-badge">
+          <strong>Est. 1970s</strong>
+          Serving the Lesvian<br>community of New England
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events">
+  <div class="container">
+    <p class="section-eyebrow">Calendar</p>
+    <h2 class="section-title">Upcoming Events</h2>
+    <p class="section-intro">Join us for our cultural gatherings, dinners, and festivals throughout the year.</p>
+    <div class="events-list">
+      <div class="event-row">
+        <div class="event-date"><div class="day">22</div><div class="mon">Mar</div></div>
+        <div class="event-info">
+          <h3>Spring Gathering & Dinner Dance</h3>
+          <p>Our beloved annual spring celebration featuring traditional music, dancing, and a family-style dinner.</p>
+          <div class="event-loc">📍 Hellenic Cultural Center, Boston, MA</div>
+        </div>
+        <span class="event-tag tag-social">Social</span>
+      </div>
+      <div class="event-row">
+        <div class="event-date"><div class="day">10</div><div class="mon">May</div></div>
+        <div class="event-info">
+          <h3>General Assembly & Board Meeting</h3>
+          <p>Annual members' meeting to review activities, finances, and elect board members. All members welcome.</p>
+          <div class="event-loc">📍 St. Demetrios Church Hall, Weston, MA</div>
+        </div>
+        <span class="event-tag tag-meeting">Meeting</span>
+      </div>
+      <div class="event-row">
+        <div class="event-date"><div class="day">05</div><div class="mon">Jul</div></div>
+        <div class="event-info">
+          <h3>Summer Picnic & Cultural Festival</h3>
+          <p>A joyful outdoor gathering for all — live Greek music, traditional games, authentic food, and a children's corner.</p>
+          <div class="event-loc">📍 Elm Bank Reservation, Wellesley, MA</div>
+        </div>
+        <span class="event-tag tag-festival">Festival</span>
+      </div>
+      <div class="event-row">
+        <div class="event-date"><div class="day">14</div><div class="mon">Nov</div></div>
+        <div class="event-info">
+          <h3>Annual Holiday Bazaar & Fundraiser</h3>
+          <p>Shop for Greek goods, homemade foods, and crafts while supporting our scholarship fund.</p>
+          <div class="event-loc">📍 TBD — Greater Boston area</div>
+        </div>
+        <span class="event-tag tag-social">Fundraiser</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news">
+  <div class="container">
+    <p class="section-eyebrow">Latest Updates</p>
+    <h2 class="section-title">News & Announcements</h2>
+    <p class="section-intro">Stay up to date with what's happening in our association and on the island of Lesvos.</p>
+    <div class="news-grid">
+      <div class="news-card-featured">
+        <div class="news-featured-img">
+          <span>Molyvos, Lesvos Island</span>
+        </div>
+        <div class="news-featured-body">
+          <span class="news-tag-light">Scholarship</span>
+          <h3>Scholarship Applications Now Open for 2026</h3>
+          <p>The Association is proud to announce that applications for our annual academic scholarship are now open. We award scholarships to students of Lesvian heritage pursuing higher education. Three scholarships of $1,500 each will be awarded. Applications due April 15, 2026.</p>
+          <div class="news-date-light">February 1, 2026</div>
+        </div>
+      </div>
+      <div class="news-side">
+        <div class="news-item">
+          <div>
+            <span class="news-tag">Relief Fund</span>
+            <h4>Lesvos Relief Fund Update</h4>
+            <p>Thanks to your generosity, we raised $8,200 for families affected by last autumn's floods. Funds have been fully disbursed.</p>
+          </div>
+          <div class="news-date">January 20, 2026</div>
+        </div>
+        <div class="news-item">
+          <div>
+            <span class="news-tag">Association</span>
+            <h4>New Board Members Elected</h4>
+            <p>At our December meeting, members elected three new board members. Congratulations and thank you for volunteering.</p>
+          </div>
+          <div class="news-date">December 12, 2025</div>
+        </div>
+        <div class="news-item">
+          <div>
+            <span class="news-tag">Fundraiser</span>
+            <h4>Holiday Bazaar Was a Success!</h4>
+            <p>Our annual holiday bazaar raised over $5,000 for our scholarship fund. Thank you to all who attended.</p>
+          </div>
+          <div class="news-date">December 5, 2025</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="container">
+    <p class="section-eyebrow">Photos</p>
+    <h2 class="section-title">Gallery</h2>
+    <p class="section-intro">Views of the beautiful island of Lesvos and memories from our events.</p>
+    <div class="gallery-grid">
+      <!-- All Wikimedia Commons public domain photos of Lesvos -->
+      <div class="gallery-item">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Molyvos_-_Lesvos_-_Greece_-_01.jpg/800px-Molyvos_-_Lesvos_-_Greece_-_01.jpg" alt="Molyvos village, Lesvos">
+        <div class="gallery-overlay"><span>Molyvos Village</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Mytilene_Harbour_and_Castle_01.jpg/640px-Mytilene_Harbour_and_Castle_01.jpg" alt="Mytilene Harbour">
+        <div class="gallery-overlay"><span>Mytilene Harbour</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Lesvos_Petra_BW_2017-10-10_13-49-09.jpg/640px-Lesvos_Petra_BW_2017-10-10_13-49-09.jpg" alt="Petra, Lesvos">
+        <div class="gallery-overlay"><span>Petra Village</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Lesvos_Skala_Sikamineas_BW_2017-10-09_09-10-42.jpg/640px-Lesvos_Skala_Sikamineas_BW_2017-10-09_09-10-42.jpg" alt="Skala Sikamineas">
+        <div class="gallery-overlay"><span>Skala Sikamineas</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Lesvos_Sigri_BW_2017-10-08_11-00-14.jpg/640px-Lesvos_Sigri_BW_2017-10-08_11-00-14.jpg" alt="Sigri, Lesvos">
+        <div class="gallery-overlay"><span>Sigri Village</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBERSHIP -->
+<section id="membership">
+  <div class="container">
+    <p class="section-eyebrow">Join Us</p>
+    <h2 class="section-title">Become a Member</h2>
+    <p class="section-intro">Connect with hundreds of families who share your roots and love for our island.</p>
+    <div class="membership-layout">
+      <div class="membership-info">
+        <p>Membership in the Island of Lesvos Association of New England connects you with a warm and welcoming community. Whether your family emigrated generations ago or you arrived recently, you belong here.</p>
+        <div class="price-pill">
+          <strong>$50</strong>
+          <span>/ year per family</span>
+        </div>
+        <div class="benefits-list">
+          <div class="benefit-item"><div class="benefit-dot">✓</div>Access to all cultural events, dinners, and festivals at member rates</div>
+          <div class="benefit-item"><div class="benefit-dot">✓</div>Eligibility to apply for our annual academic scholarships</div>
+          <div class="benefit-item"><div class="benefit-dot">✓</div>Our quarterly newsletter with news from New England and from Lesvos</div>
+          <div class="benefit-item"><div class="benefit-dot">✓</div>Voting rights at the General Assembly and ability to serve on the board</div>
+          <div class="benefit-item"><div class="benefit-dot">✓</div>A welcoming network of Lesvians and philhellenes across New England</div>
+        </div>
+      </div>
+      <div class="membership-form">
+        <h3>Membership Interest Form</h3>
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input type="text" placeholder="Giorgos"></div>
+          <div class="form-group"><label>Last Name</label><input type="text" placeholder="Papadopoulos"></div>
+        </div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="your@email.com"></div>
+        <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="(617) 555-0100"></div>
+        <div class="form-group"><label>City & State</label><input type="text" placeholder="Boston, MA"></div>
+        <div class="form-group"><label>Connection to Lesvos</label><textarea placeholder="e.g. My family is from Mytilene..."></textarea></div>
+        <a href="#" class="btn btn-olive btn-full">Submit Interest</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="section-eyebrow">Get in Touch</p>
+    <h2 class="section-title">Contact Us</h2>
+    <p class="section-intro">We are a volunteer organization and respond to all messages within a few business days.</p>
+    <div class="contact-layout">
+      <div class="contact-cards">
+        <div class="contact-card">
+          <div class="contact-icon">📍</div>
+          <div><h4>Mailing Address</h4><p>P.O. Box 0000<br>Boston, Massachusetts 02101</p></div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">✉️</div>
+          <div><h4>Email</h4><p>info@lesvosne.org <span style="font-size:0.82rem;opacity:0.4">(placeholder)</span></p></div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">📞</div>
+          <div><h4>Phone</h4><p>(617) 555-0000 <span style="font-size:0.82rem;opacity:0.4">(placeholder)</span></p></div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">🕐</div>
+          <div><h4>Response Time</h4><p>We typically respond within 3–5 business days. For urgent matters, please call.</p></div>
+        </div>
+      </div>
+      <div class="contact-form-wrap">
+        <h3>Send Us a Message</h3>
+        <div class="form-group"><label>Your Name</label><input type="text" placeholder="Your full name"></div>
+        <div class="form-group"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+        <div class="form-group"><label>Subject</label><input type="text" placeholder="How can we help?"></div>
+        <div class="form-group"><label>Message</label><textarea placeholder="Write your message here..." style="height:130px"></textarea></div>
+        <a href="#" class="btn btn-olive btn-full">Send Message</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <h3>Λ &nbsp;Island of Lesvos Association of New England</h3>
+      <p>Celebrating the culture, traditions, and spirit of the island of Lesvos within the Greek-American community of New England since the 1970s.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#membership">Membership</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Get Involved</h4>
+      <ul>
+        <li><a href="#membership">Join as a Member</a></li>
+        <li><a href="#membership">Scholarship Info</a></li>
+        <li><a href="#contact">Volunteer</a></li>
+        <li><a href="#contact">Donate</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Island of Lesvos Association of New England · Prototype</span>
+    <span>Λέσβος — New England</span>
+  </div>
+</footer>
+
+</body>
+</html>
